@@ -1,0 +1,215 @@
+/* =====================================================
+   English Placement Test & Certificate Styles
+   ===================================================== */
+
+:root {
+    --test-primary: #1e3a8a;
+    /* Deep Navy for Academic feel */
+    --test-accent: #3b82f6;
+    --gold-cert: #d4af37;
+}
+
+/* --- Placement Test Container --- */
+.test-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.test-progress {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.test-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--test-accent), var(--test-primary));
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.question-box {
+    animation: fadeIn 0.5s ease;
+}
+
+.option-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.option-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--test-accent);
+    transform: translateY(-2px);
+}
+
+.option-card.selected {
+    background: var(--test-accent);
+    border-color: white;
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+}
+
+.option-card input {
+    display: none;
+}
+
+/* --- Certificate Styles --- */
+.certificate-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.certificate-card {
+    width: 800px;
+    height: 565px;
+    /* A4 aspect ratio */
+    background: white;
+    color: #1a1a1a;
+    padding: 40px;
+    position: relative;
+    border: 20px solid #1e3a8a;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    font-family: 'Outfit', sans-serif;
+    text-align: center;
+    overflow: hidden;
+}
+
+.certificate-card::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border: 2px solid #d4af37;
+    pointer-events: none;
+}
+
+.cert-logo {
+    font-size: 2rem;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+.cert-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.cert-subtitle {
+    font-size: 1.2rem;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+.cert-recipient {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    color: #d4af37;
+    margin: 20px 0;
+    border-bottom: 2px solid #eee;
+    display: inline-block;
+    min-width: 400px;
+}
+
+.cert-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.cert-level-badge {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 100px;
+    height: 100px;
+    background: #d4af37;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+.cert-level-val {
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.cert-footer {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+}
+
+.cert-sig {
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+    width: 200px;
+}
+
+.cert-stamp {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    width: 120px;
+    opacity: 0.8;
+}
+
+/* --- Result Page --- */
+.result-card {
+    text-align: center;
+    padding: 40px;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--test-accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #certificateArea,
+    #certificateArea * {
+        visibility: visible;
+    }
+
+    #certificateArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border: none;
+    }
+}

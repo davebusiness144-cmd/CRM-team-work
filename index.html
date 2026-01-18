@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المبدعين العرب - Arab Creators Platform</title>
+    <meta name="description" content="منصة تعليمية متكاملة مع نظام إدارة الدورات والطلاب والمدفوعات">
+
+    <!-- Three.js for 3D Avatars -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="friends-styles.css">
+    <link rel="stylesheet" href="advanced-features.css">
+    <link rel="stylesheet" href="english-test.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader-container">
+            <div class="loader"></div>
+            <h2 class="loading-text" data-en="Loading Arab Creators Platform..."
+                data-ar="جاري تحميل منصة المبدعين العرب...">جاري تحميل منصة المبدعين العرب...</h2>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container glass-card">
+            <div class="login-header">
+                <div class="logo-container">
+                    <div class="logo-3d">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h1 class="app-title" data-en="Arab Creators" data-ar="المبدعين العرب">المبدعين العرب</h1>
+                </div>
+                <p class="app-subtitle" data-en="Educational Management Platform" data-ar="منصة إدارة تعليمية متكاملة">
+                    منصة إدارة تعليمية متكاملة</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div id="authTitle" style="text-align: center; margin-bottom: 20px;">
+                    <h2 data-en="Login" data-ar="تسجيل الدخول">تسجيل الدخول</h2>
+                </div>
+
+                <div class="form-group" id="nameField" style="display: none;">
+                    <label for="registerName" data-en="Full Name" data-ar="الاسم الكامل">الاسم الكامل</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="registerName" placeholder="Ahmed Ali">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginEmail" data-en="Email Address" data-ar="البريد الإلكتروني">البريد
+                        الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword" data-en="Password" data-ar="كلمة المرور">كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-login" id="authBtn">
+                    <span data-en="Login" data-ar="تسجيل الدخول">تسجيل الدخول</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="#" id="toggleAuth"
+                        style="color: var(--primary-color); text-decoration: none; font-size: 0.9rem;"
+                        data-en="Don't have an account? Register" data-ar="ليس لديك حساب؟ سجل الآن">
+                        ليس لديك حساب؟ سجل الآن
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Settings Panel (Language & Theme) -->
+        <div class="settings-panel glass-card">
+            <div class="setting-item">
+                <i class="fas fa-language"></i>
+                <select id="languageSelector" class="setting-select">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <i class="fas fa-moon"></i>
+                <label class="theme-toggle">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardPage" class="page">
+        <!-- Top Navigation -->
+        <nav class="top-nav glass-card">
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo-nav">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span data-en="Arab Creators" data-ar="المبدعين العرب">المبدعين العرب</span>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="ابحث عن طلاب، دورات، أنشطة..."
+                        data-en-placeholder="Search students, courses, activities..."
+                        data-ar-placeholder="ابحث عن طلاب، دورات، أنشطة...">
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-icon-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+
+                <button class="nav-icon-btn" id="messagesBtn">
+                    <i class="fas fa-envelope"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <div class="user-profile-nav" id="userProfileNav">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="User"
+                        class="user-avatar-small">
+                    <span class="user-name-nav" id="userNameNav">Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-card" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title" data-en="Main" data-ar="الرئيسية">الرئيسية</h3>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-page="overview">
+                            <i class="fas fa-home"></i>
+                            <span data-en="Dashboard" data-ar="لوحة التحكم">لوحة التحكم</span>
+                        </li>
+                        <li class="menu-item" data-page="activity-feed">
+                            <i class="fas fa-stream"></i>
+                            <span data-en="Activity Feed" data-ar="آخر الأنشطة">آخر الأنشطة</span>
+                        </li>
+                        <li class="menu-item" data-page="leaderboard">
+                            <i class="fas fa-trophy"></i>
+                            <span data-en="Leaderboard" data-ar="لوحة الشرف">لوحة الشرف</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title" data-en="Management" data-ar="الإدارة">الإدارة</h3>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item" data-page="students">
+                            <i class="fas fa-user-graduate"></i>
+                            <span data-en="Students" data-ar="الطلاب">الطلاب</span>
+                        </li>
+                        <li class="menu-item" data-page="courses">
+                            <i class="fas fa-book"></i>
+                            <span data-en="Courses" data-ar="الدورات">الدورات</span>
+                        </li>
+                        <li class="menu-item" data-page="teachers">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span data-en="Teachers" data-ar="المعلمون">المعلمون</span>
+                        </li>
+                        <li class="menu-item" data-page="english-test">
+                            <i class="fas fa-language"></i>
+                            <span data-en="English Test" data-ar="اختبار الإنجليزية">اختبار الإنجليزية</span>
+                        </li>
+                        <li class="menu-item" data-page="payments">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span data-en="Payments" data-ar="المدفوعات">المدفوعات</span>
+                        </li>
+                        <li class="menu-item" data-page="verify-cert">
+                            <i class="fas fa-certificate"></i>
+                            <span data-en="Verify Certificate" data-ar="تحقق من شهادة">تحقق من شهادة</span>
+                        </li>
+                        <li class="menu-item" data-page="digital-id">
+                            <i class="fas fa-id-card"></i>
+                            <span data-en="Digital ID" data-ar="الهوية الرقمية">الهوية الرقمية</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title" data-en="Social" data-ar="التواصل">التواصل</h3>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item" data-page="social">
+                            <i class="fas fa-share-alt"></i>
+                            <span data-en="Social Feed" data-ar="المنشورات">المنشورات</span>
+                        </li>
+                        <li class="menu-item" data-page="chat">
+                            <i class="fas fa-comments"></i>
+                            <span data-en="Messages" data-ar="الرسائل">الرسائل</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section admin-only">
+                    <h3 class="sidebar-title" data-en="Admin" data-ar="المدير">المدير</h3>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item" data-page="users">
+                            <i class="fas fa-users-cog"></i>
+                            <span data-en="User Management" data-ar="إدارة المستخدمين">إدارة المستخدمين</span>
+                        </li>
+                        <li class="menu-item" data-page="reports">
+                            <i class="fas fa-chart-bar"></i>
+                            <span data-en="Reports" data-ar="التقارير">التقارير</span>
+                        </li>
+                        <li class="menu-item" data-page="audit">
+                            <i class="fas fa-history"></i>
+                            <span data-en="Audit Log" data-ar="سجل الأنشطة">سجل الأنشطة</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <button class="btn btn-secondary btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span data-en="Logout" data-ar="تسجيل الخروج">تسجيل الخروج</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+    </div>
+
+    <!-- 3D Avatar Canvas (Hidden, used for rendering) -->
+    <canvas id="avatarCanvas" style="display: none;"></canvas>
+
+    <!-- Modals Container -->
+    <div id="modalsContainer"></div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast"></div>
+
+    <!-- AI Tutor Widget -->
+    <div class="ai-tutor-widget">
+        <div id="aiChatWindow" class="ai-chat-window">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <strong data-en="Professional Study Assistant" data-ar="معلمك الذكي للمذاكرة">معلمك الذكي
+                        للمذاكرة</strong>
+                    <div style="font-size: 0.7rem; opacity: 0.8;" data-en="Pro Teacher AI" data-ar="معلم ذكي محترف">معلم
+                        ذكي محترف</div>
+                </div>
+            </div>
+            <div id="aiMessages" class="ai-messages">
+                <div class="msg msg-ai">
+                    <span
+                        data-en="Welcome student! I am your professional study assistant. Before we begin, please tell me what subject you want to study today? (Math, Physics, Chemistry, Biology, Programming)"
+                        data-ar="أهلاً بك يا بطل! أنا معلمك المساعد للمذاكرة. قبل أن نبدأ، أخبرني ما هي المادة التي تريد مذاكرتها اليوم؟ (رياضيات، فيزياء، كيمياء، أحياء، برمجة)">
+                        أهلاً بك يا بطل! أنا معلمك المساعد للمذاكرة. قبل أن نبدأ، أخبرني ما هي المادة التي تريد مذاكرتها
+                        اليوم؟ (رياضيات، فيزياء، كيمياء، أحياء، برمجة)
+                    </span>
+                </div>
+            </div>
+            <form id="aiChatForm" class="ai-input-area">
+                <input type="text" id="aiInput" class="ai-input" placeholder="اسألني أي شيء..."
+                    data-en-placeholder="Ask me anything..." data-ar-placeholder="اسألني أي شيء...">
+                <button type="submit" class="btn btn-primary" style="padding: 10px 15px; border-radius: 50%;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+        <div id="aiToggleBtn" class="ai-toggle-btn animate-float">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+    </div>
+
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Application Scripts -->
+    <script src="supabase-client.js"></script>
+    <script src="friends-system.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
